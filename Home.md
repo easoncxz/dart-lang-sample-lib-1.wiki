@@ -43,10 +43,10 @@ import 'package:dart_lang_sample_library_1/calculations.dart' as Calculations;
 ## Using external packages
 
 - How to use packages: using [JsonDecoder](https://api.dart.dev/stable/2.16.2/dart-convert/JsonDecoder-class.html) as an example
-  - built-in library reference for: [`dart:convert`](https://api.dart.dev/stable/2.16.2/dart-convert/dart-convert-library.html) (Note that the "protocol" of the import line is `dart:`.
-  - 3rd-party library. Example taken from Flutter's page on [JSON serialisation](https://docs.flutter.dev/development/data-and-backend/json#creating-model-classes-the-json_serializable-way):
-    - [json_annotation](https://pub.dev/documentation/json_annotation/latest/json_annotation/json_annotation-library.html)
-  - importing unofficial packages: [git syntax](https://dart.dev/tools/pub/dependencies#git-packages)
+  - built-in library reference for: [`dart:convert`](https://api.dart.dev/stable/2.16.2/dart-convert/dart-convert-library.html)
+  - 3rd-party library, e.g. [`package:json_annotation`](https://pub.dev/documentation/json_annotation/latest/json_annotation/json_annotation-library.html)
+    - Example taken from Flutter's page on [JSON serialisation](https://docs.flutter.dev/development/data-and-backend/json#creating-model-classes-the-json_serializable-way).
+  - importing unofficial packages: [syntax for importing from Git URLs](https://dart.dev/tools/pub/dependencies#git-packages)
 
 ## Defining a package
 
@@ -75,12 +75,14 @@ import 'package:dart_lang_sample_library_1/calculations.dart' as Calculations;
   - There is a [`Type`](https://api.dart.dev/stable/2.16.2/dart-core/Type-class.html) type, of which `Object` is an instance. Lots of reified stuff.
 - Number types hierarchy: [num class](https://api.dart.dev/stable/2.16.2/dart-core/num-class.html)
   - as per [`JsonDecoder#convert`](https://api.dart.dev/stable/2.16.2/dart-convert/JsonDecoder/convert.html)
-    - as per [`
+    - as per (once again) [Flutter's page on JSON serialisation](https://docs.flutter.dev/development/data-and-backend/json#serializing-json-manually-using-dartconvert)
 - Exception handling:
   - "Exception" (expected) vs "Error" (unexpected); [docs](
   - `ArgumentError` class [reference](https://api.dart.dev/stable/2.16.2/dart-core/ArgumentError-class.html)
 - OOP:
   - Constructors are not inherited (use case: defining error sub-classes
+- There is arrow-function syntax (for lambdas, aka anonymous functions).
+  - They are closures, and currying works.
 
 # Dealing with tests
 
