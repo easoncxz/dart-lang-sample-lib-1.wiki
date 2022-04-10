@@ -34,12 +34,6 @@ Turns out `dart compile exe` seems to produce some kind of native executable.
 
 The `lib/`, `bin/`, `test/` directories are self explanatory. `pubspec.yaml` is the package metadata file, like `package.json` for NodeJS.
 
-Notable piece of language feature: imports can be qualified, using `as`, `show`, or `hiding`: ([ref](https://dart.dev/guides/packages#importing-libraries-from-packages))
-
-```
-import 'package:dart_lang_sample_library_1/calculations.dart' as Calculations;
-```
-
 ## Using external packages
 
 - How to use packages: using [JsonDecoder](https://api.dart.dev/stable/2.16.2/dart-convert/JsonDecoder-class.html) as an example
@@ -67,12 +61,13 @@ import 'package:dart_lang_sample_library_1/calculations.dart' as Calculations;
 
 # Key language details
 
+- imports can be qualified and controlled, using `as`, `show`, or `hiding`: ([ref](https://dart.dev/guides/packages#importing-libraries-from-packages))
 - Type system
   - `dynamic` is like TypeScript's `any`: it's unsafe. Example: [`JsonDecoder#convert`](https://api.dart.dev/stable/2.16.2/dart-convert/JsonDecoder/convert.html), which is a `dynamic` override of the superclass's interface, which is more specific (which is inherited from [`Convertor#convert`](https://api.dart.dev/stable/2.16.2/dart-convert/Converter/convert.html))
   - runtime type-checking: [`is` keyword](https://dart.dev/guides/language/language-tour#type-test-operators)
   - runtime type-checking: [`Object#runtimeType` method](https://api.dart.dev/stable/2.16.2/dart-core/Object/runtimeType.html)
-- Function-type signature syntax: [StackOverflow](https://stackoverflow.com/a/17617533) (e.g. `ReturnType Function(A a, B b)`)
   - There is a [`Type`](https://api.dart.dev/stable/2.16.2/dart-core/Type-class.html) type, of which `Object` is an instance. Lots of reified stuff.
+- Function-type signature syntax: [StackOverflow](https://stackoverflow.com/a/17617533) (e.g. `ReturnType Function(A a, B b)`)
 - Number types hierarchy: [num class](https://api.dart.dev/stable/2.16.2/dart-core/num-class.html)
   - as per [`JsonDecoder#convert`](https://api.dart.dev/stable/2.16.2/dart-convert/JsonDecoder/convert.html)
     - as per (once again) [Flutter's page on JSON serialisation](https://docs.flutter.dev/development/data-and-backend/json#serializing-json-manually-using-dartconvert)
